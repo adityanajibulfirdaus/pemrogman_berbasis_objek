@@ -2,72 +2,66 @@
 
 namespace Pbo\Marketplace;
 
-class produk {
-    
-    
+trait produk {
+
     private string $kode;
     private string $nama;
     private int $harga;
     private int $stok;
 
-    
+    //connstant
     public const PAJAK = 0.11;
 
     public function __construct(){
+
     }
-    
-    
-    public function setKode($kode){
+
+//setter
+
+    public function setkode($kode) {
         $this->kode = $kode;
         return $this;
     }
 
-    public function setNama($nama){
+    public function setnama($nama) {
         $this->nama = $nama;
         return $this;
     }
 
-    public function setHarga($harga){
-        if ($harga <= 0){
-            echo "Harga tidak boleh 0";
+    public function setharga($harga) {
+        if ($harga <= 0) {
+            echo "harga tidak boleh kurang dari 0";
             exit();
         }
-        $this->harga = $harga;
+        $this -> harga = $harga;
         return $this;
     }
 
-    public function setStok($stok){
-        if ($stok <= 0){
-            echo "Stok tidak tersedia";
-            exit();
-        }
-        $this->stok = $stok;
+    public function setstok($stok) {
+        $this -> stok = $stok;
         return $this;
     }
 
-    
-    public function getKode(){
+    //getter
+    public function getkode() {
         return $this->kode;
     }
-
-    public function getNama(){
+    public function getnama() {
         return $this->nama;
     }
-
-    public function getHarga(){
+    public function getharga() {
         return "Rp.". $this->harga;
     }
-
-    public function getStok(){
+    public function getstok() {
         return $this->stok ."pcs";
     }
 
-    public function pajak(){
+    public function pajak() {
         return self::PAJAK * 100;
     }
 
-    public function total(){
-        return $this->harga + ($this->harga * self::PAJAK);
+    public function total() {
+        return $this -> harga + ($this -> harga * self :: PAJAK);
     }
 
 }

@@ -1,11 +1,20 @@
 <?php
 
-namespace Pbo\marketplace;
+namespace Pbo\Marketplace;
 
-require_once ('./PropertyConstan.php');
+require_once('./propertyconstant.php');
+require_once('./payment.php');
 
-use Pbo\marketplace\produk;
+use Pbo\Marketplace\produk;
+use pbo\markeplace\payment;
 
-class Jasa extends produk {
-    
+class jasa {
+
+    use produk;
+
+    public function payment(payment $payment) {
+
+   return $payment->pay();
+    }
+
 }
